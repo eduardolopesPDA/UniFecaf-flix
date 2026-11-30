@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600" role="img" aria-label="Harry Potter e a Pedra Filosofal">
+  <defs>
+    <linearGradient id="fharry-potter-e-a-pedra-filosofal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050E1D"/>
+      <stop offset="55%" stop-color="#0056B3"/>
+      <stop offset="100%" stop-color="#007BFF"/>
+    </linearGradient>
+    <linearGradient id="sharry-potter-e-a-pedra-filosofal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#fharry-potter-e-a-pedra-filosofal)"/>
+  <circle cx="356" cy="120" r="150" fill="#FFFFFF" opacity="0.06"/>
+  <circle cx="60" cy="500" r="110" fill="#FFFFFF" opacity="0.05"/>
+  <path d="M0 240 L400 60 L400 160 L0 340 Z" fill="#FFFFFF" opacity="0.05"/>
+  <rect x="0" y="300" width="400" height="300" fill="url(#sharry-potter-e-a-pedra-filosofal)"/>
+  <g fill="#FFFFFF" opacity="0.35">
+    <circle cx="32" cy="32" r="4"/><circle cx="50" cy="32" r="4"/><circle cx="68" cy="32" r="4"/><circle cx="86" cy="32" r="4"/>
+  </g>
+  <text x="32" y="52" fill="#007BFF" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3">UNIFECAF FLIX</text>
+  <text x="32" y="380" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="1">HARRY POTTER E</text>
+  <text x="32" y="426" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="1">A PEDRA</text>
+  <text x="32" y="472" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="1">FILOSOFAL</text>
+  <text x="32" y="538" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="1">2001 · Fantasia</text>
+  <rect x="32" y="540" width="60" height="4" fill="#007BFF"/>
+</svg>
