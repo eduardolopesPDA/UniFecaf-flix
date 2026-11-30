@@ -1,8 +1,7 @@
 import { Router } from 'express';
+import { listarFilmes } from '../controllers/filme.controller';
 
 export const filmeRouter = Router();
 
-// Rotas (adicionadas na etapa dos endpoints):
-// GET /filme
-// GET /filme/:id
-// GET /filtro/filme?nome=xxx
+// GET /v1/controle-filmes/filme
+filmeRouter.get('/filme', listarFilmes);
