@@ -31,3 +31,17 @@ export const detalharFilme: RequestHandler = async (req, res, next) => {
     next(erro);
   }
 };
+
+export const filtrarFilmes: RequestHandler = async (req, res, next) => {
+  try {
+    const termo = String(req.query.nome ?? '').trim();
+
+    if (!termo) {
+      throw new ApiError(400, 'Informe o termo de busca no parâmetro "nome".');
+    }
+
+    res.status(200).json(ok(await filmeModel.buscarPorTituloOuGenero(termo)));
+  } catch (erro) {
+    next(erro);
+  }
+};
