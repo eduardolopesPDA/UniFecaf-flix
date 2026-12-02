@@ -68,7 +68,7 @@ export function Detalhe() {
               <span className="classificacao">{filme.classificacao}</span>
               <span>{juntar(filme.ano, formatarDuracao(filme.duracaoMin), filme.genero)}</span>
               <span className="meta__separador" aria-hidden="true" />
-              <span>Dir. {filme.diretor}</span>
+              <span className="meta__diretor">Dir. {filme.diretor}</span>
             </p>
 
             <p className="detalhe__sinopse">{filme.sinopse}</p>

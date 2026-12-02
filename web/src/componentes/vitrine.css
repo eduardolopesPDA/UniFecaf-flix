@@ -78,3 +78,15 @@
     opacity: 0.6;
   }
 }
+
+/* celular deitado: sem altura mínima para os botões caberem na tela */
+@media (max-height: 520px) {
+  .vitrine {
+    min-height: 0;
+    padding-block: var(--e-6);
+  }
+
+  .vitrine__titulo {
+    font-size: clamp(var(--t-2xl), 5vw, 3rem);
+  }
+}

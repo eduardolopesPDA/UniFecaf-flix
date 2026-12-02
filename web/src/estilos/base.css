@@ -92,6 +92,18 @@ p {
   background: var(--nevoa-2);
 }
 
+/* no celular o diretor ocupa a linha de baixo, sem deixar o ponto órfão
+   no fim da primeira linha */
+@media (max-width: 500px) {
+  .meta__separador {
+    display: none;
+  }
+
+  .meta__diretor {
+    flex: 0 0 100%;
+  }
+}
+
 .classificacao {
   display: inline-grid;
   place-items: center;
