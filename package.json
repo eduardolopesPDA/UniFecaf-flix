@@ -5,9 +5,12 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
+    "dev:web": "npm --prefix web run dev",
     "build": "tsc",
+    "build:web": "npm --prefix web run build",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
+    "typecheck:web": "npm --prefix web run typecheck",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:reset": "prisma migrate reset",
