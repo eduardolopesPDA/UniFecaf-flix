@@ -1,0 +1,50 @@
+.busca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 46px;
+  padding-inline: var(--e-4);
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio);
+  background: var(--tinta-2);
+  transition: border-color var(--transicao);
+}
+
+.busca:focus-within {
+  border-color: var(--cobalto);
+}
+
+.busca__icone {
+  flex: none;
+  color: var(--nevoa);
+}
+
+.busca__campo {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--papel);
+  font-size: var(--t-sm);
+}
+
+.busca__campo::placeholder {
+  color: var(--nevoa-2);
+}
+
+.busca__campo:focus {
+  outline: none;
+}
+
+.busca__campo::-webkit-search-cancel-button {
+  display: none;
+}
+
+.busca__limpar {
+  border: 0;
+  background: transparent;
+  color: var(--cobalto);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
