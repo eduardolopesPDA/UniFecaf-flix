@@ -1,0 +1,37 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  padding: var(--e-2) var(--e-5);
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--transicao),
+    border-color var(--transicao),
+    color var(--transicao);
+}
+
+.botao--solido {
+  background: var(--cobalto);
+  color: #041227;
+}
+
+.botao--solido:hover {
+  background: #78baff;
+}
+
+.botao--fantasma {
+  border-color: var(--linha-forte);
+  background: transparent;
+  color: var(--papel);
+}
+
+.botao--fantasma:hover {
+  border-color: var(--cobalto);
+  color: var(--cobalto);
+}

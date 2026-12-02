@@ -1,0 +1,19 @@
+.perdidos {
+  padding-block: var(--e-8);
+}
+
+.perdidos__codigo {
+  color: var(--cobalto);
+  font-family: var(--fonte-titulo);
+  font-size: var(--t-4xl);
+  line-height: 1;
+}
+
+.perdidos__titulo {
+  margin-top: var(--e-3);
+  font-size: var(--t-3xl);
+}
+
+.perdidos__texto {
+  margin-block: var(--e-4) var(--e-5);
+}

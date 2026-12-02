@@ -1,0 +1,122 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.conteudo {
+  flex: 1;
+}
+
+/* cabeçalho */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--linha);
+  background: color-mix(in srgb, var(--tinta) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.cabecalho__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-5);
+  min-height: var(--cabecalho);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--e-2);
+}
+
+.marca__uni {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.marca__flix {
+  font-family: var(--fonte-titulo);
+  font-size: var(--t-xl);
+  color: var(--cobalto);
+}
+
+.cabecalho__nav {
+  display: flex;
+  gap: var(--e-5);
+}
+
+.cabecalho__link {
+  position: relative;
+  padding-block: var(--e-2);
+  color: var(--nevoa);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  transition: color var(--transicao);
+}
+
+.cabecalho__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--cobalto);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transicao);
+}
+
+.cabecalho__link:hover {
+  color: var(--papel);
+}
+
+.cabecalho__link--ativo {
+  color: var(--papel);
+}
+
+.cabecalho__link--ativo::after {
+  transform: scaleX(1);
+}
+
+/* rodapé */
+.rodape {
+  margin-top: var(--e-8);
+  border-top: 1px solid var(--linha);
+  background: var(--tinta-2);
+}
+
+.rodape__interno {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e-5);
+  padding-block: var(--e-6);
+}
+
+.rodape__nota {
+  max-width: 46ch;
+  margin-top: var(--e-3);
+  color: var(--nevoa);
+  font-size: var(--t-sm);
+}
+
+.rodape__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  align-items: flex-start;
+}
+
+.rodape__link {
+  color: var(--nevoa);
+  font-size: var(--t-sm);
+}
+
+.rodape__link:hover {
+  color: var(--papel);
+}
