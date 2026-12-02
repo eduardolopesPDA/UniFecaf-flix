@@ -1,7 +1,8 @@
 .trilha {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(240px, 22%);
+  /* largura fixa: trilhas com 4 e com 8 itens precisam exibir capas do mesmo tamanho */
+  grid-auto-columns: 300px;
   gap: var(--e-4);
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -12,7 +13,7 @@
 }
 
 .trilha--banners {
-  grid-auto-columns: minmax(320px, 30%);
+  grid-auto-columns: 420px;
 }
 
 .trilha > * {
@@ -55,10 +56,10 @@
 
 @media (max-width: 700px) {
   .trilha {
-    grid-auto-columns: minmax(190px, 62%);
+    grid-auto-columns: 190px;
   }
 
   .trilha--banners {
-    grid-auto-columns: minmax(250px, 82%);
+    grid-auto-columns: 270px;
   }
 }

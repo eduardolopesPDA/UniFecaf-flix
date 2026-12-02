@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Filme } from '../api/tipos';
-import { formatarDuracao, juntar } from '../util/formatacao';
+import { formatarDuracao } from '../util/formatacao';
 import './cartao-poster.css';
 
 /**
@@ -22,7 +22,7 @@ export function CartaoPoster({ filme }: { filme: Filme }) {
       <span className="cartao__ficha" aria-hidden="true">
         <span className="cartao__linha">
           <span className="classificacao">{filme.classificacao}</span>
-          <span>{juntar(filme.ano, formatarDuracao(filme.duracaoMin), filme.genero)}</span>
+          <span>{formatarDuracao(filme.duracaoMin)}</span>
         </span>
         <span className="cartao__acao">Ver ficha</span>
       </span>

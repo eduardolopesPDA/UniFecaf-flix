@@ -5,9 +5,9 @@ export function NaoEncontrada() {
   return (
     <div className="container perdidos">
       <p className="perdidos__codigo">404</p>
-      <h1 className="perdidos__titulo">Esse filme não está no acervo</h1>
+      <h1 className="perdidos__titulo">Essa página não existe</h1>
       <p className="texto-corrido perdidos__texto">
-        O endereço que você abriu não existe na UniFECAF Flix. Volte para a home e escolha um dos títulos em cartaz.
+        O endereço que você abriu não está no UniFECAF Flix. Volte para a home e escolha um dos títulos em cartaz.
       </p>
       <Link className="botao botao--solido" to="/">
         Voltar para o início
