@@ -1,0 +1,51 @@
+/* Tokens do UniFECAF Flix.
+   As cores saem das artes geradas pelo seed (posters/banners): fundo azul-marinho,
+   gradiente até o cobalto. A interface fica quieta para as capas serem o destaque. */
+:root {
+  /* superfícies */
+  --tinta: #050e1d;
+  --tinta-2: #08152a;
+  --tinta-3: #0a192f;
+  --linha: rgba(127, 192, 255, 0.16);
+  --linha-forte: rgba(127, 192, 255, 0.34);
+
+  /* texto */
+  --papel: #eaf1fa;
+  --nevoa: #93a9c7;
+  --nevoa-2: #6d82a3;
+
+  /* acentos */
+  --cobalto: #4da3ff;
+  --cobalto-escuro: #0056b3;
+  --brasa: #e8a33d; /* só classificação indicativa e marca de destaque */
+  --erro: #ff6b6b;
+
+  /* tipografia */
+  --fonte-titulo: 'Instrument Serif', 'Times New Roman', serif;
+  --fonte-texto: 'Archivo', system-ui, 'Segoe UI', sans-serif;
+
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.5625rem;
+  --t-2xl: 1.953rem;
+  --t-3xl: 2.441rem;
+  --t-4xl: 3.052rem;
+
+  /* espaço */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4rem;
+
+  --largura: 1440px;
+  --cabecalho: 68px;
+  --raio: 4px;
+
+  --transicao: 180ms ease;
+}

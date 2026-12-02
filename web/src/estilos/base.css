@@ -1,0 +1,159 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--tinta);
+  color: var(--papel);
+  font-family: var(--fonte-texto);
+  font-size: var(--t-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalto);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--cobalto);
+  color: var(--tinta);
+}
+
+/* utilitários */
+.container {
+  width: min(100% - 2 * var(--e-5), var(--largura));
+  margin-inline: auto;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+  color: var(--nevoa);
+  font-size: var(--t-sm);
+}
+
+.meta__separador {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--nevoa-2);
+}
+
+.classificacao {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 24px;
+  padding-inline: var(--e-1);
+  border: 1px solid var(--brasa);
+  border-radius: 3px;
+  color: var(--brasa);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.texto-corrido {
+  max-width: 68ch;
+  color: var(--nevoa);
+}
+
+/* cabeçalho de seção: filete + título serifado */
+.secao {
+  margin-top: var(--e-7);
+}
+
+.secao__cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-4);
+  padding-bottom: var(--e-3);
+  border-bottom: 1px solid var(--linha);
+  margin-bottom: var(--e-5);
+}
+
+.secao__titulo {
+  font-size: var(--t-2xl);
+}
+
+.secao__nota {
+  color: var(--nevoa);
+  font-size: var(--t-sm);
+}
+
+.pular-conteudo {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: var(--e-2) var(--e-4);
+  background: var(--cobalto);
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.pular-conteudo:focus {
+  left: var(--e-4);
+  top: var(--e-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
