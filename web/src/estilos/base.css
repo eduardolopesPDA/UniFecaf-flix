@@ -152,6 +152,14 @@ p {
   font-size: var(--t-sm);
 }
 
+/* controles do catálogo: busca em cima, chips de gênero embaixo */
+.catalogo__controles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  margin-bottom: var(--e-5);
+}
+
 /* grade de capas: usada pelo catálogo, pela home e pelos esqueletos */
 .grade {
   display: grid;

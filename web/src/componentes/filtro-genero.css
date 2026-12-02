@@ -1,0 +1,31 @@
+.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.filtro__chip {
+  min-height: 34px;
+  padding-inline: var(--e-3);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--nevoa);
+  font-size: var(--t-xs);
+  cursor: pointer;
+  transition:
+    border-color var(--transicao),
+    color var(--transicao),
+    background var(--transicao);
+}
+
+.filtro__chip:hover {
+  border-color: var(--linha-forte);
+  color: var(--papel);
+}
+
+.filtro__chip--ativo {
+  border-color: var(--cobalto);
+  background: rgba(77, 163, 255, 0.14);
+  color: var(--cobalto);
+}
