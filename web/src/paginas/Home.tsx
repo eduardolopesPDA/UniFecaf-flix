@@ -1,5 +1,6 @@
 import { api } from '../api/cliente';
 import { AvisoErro, AvisoVazio, Esqueleto } from '../componentes/Estados';
+import { VideoApresentacao } from '../componentes/VideoApresentacao';
 import { Vitrine } from '../componentes/Vitrine';
 import { useRecurso } from '../ganchos/useRecurso';
 
@@ -49,5 +50,10 @@ export function Home() {
     );
   }
 
-  return <Vitrine filme={destaque} />;
+  return (
+    <>
+      <Vitrine filme={destaque} />
+      <VideoApresentacao poster={destaque.bannerUrl} />
+    </>
+  );
 }

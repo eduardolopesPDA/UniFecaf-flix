@@ -1,0 +1,55 @@
+.apresentacao {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--tinta-2);
+  border: 1px solid var(--linha);
+}
+
+.apresentacao__video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.apresentacao__poster {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  height: 160%;
+  max-width: none;
+  transform: translateY(-50%);
+  filter: saturate(0.7) brightness(0.5);
+}
+
+.apresentacao__recado {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: var(--e-2);
+  padding: var(--e-5);
+  text-align: center;
+}
+
+.apresentacao__icone {
+  margin-inline: auto;
+  color: var(--cobalto);
+  opacity: 0.75;
+}
+
+.apresentacao__recado-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: var(--t-xl);
+}
+
+.apresentacao__recado-texto {
+  color: var(--nevoa);
+  font-size: var(--t-sm);
+}
+
+.apresentacao__recado code {
+  color: var(--cobalto);
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: var(--t-xs);
+}
