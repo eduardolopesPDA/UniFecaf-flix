@@ -1,6 +1,9 @@
 # UniFECAF Flix
 
-API do catálogo da plataforma de streaming **UniFECAF Flix** — Node.js + Express + TypeScript + Prisma + MySQL.
+API e interface do catálogo da plataforma de streaming **UniFECAF Flix**.
+
+- **API:** Node.js + Express + TypeScript + Prisma + MySQL
+- **Front:** Vite + React + TypeScript, em [`web/`](web/README.md)
 
 ## Requisitos
 
@@ -15,13 +18,25 @@ npm install
 npm run prisma:migrate    # cria as tabelas (use prisma:reset para recriar do zero)
 npm run seed              # popula o acervo e gera as capas/banners SVG
 npm run dev               # API em http://localhost:3000
+npm run dev:web           # front em http://localhost:5173 (precisa da API no ar)
+```
+
+O Vite faz o proxy de `/v1`, `/posters`, `/banners` e `/videos` para a API, então
+não existe CORS em desenvolvimento.
+
+```bash
+npm run build:web         # gera web/dist
+npm run build && npm run start   # produção: a API serve web/dist em http://localhost:3000
 ```
 
 | Script | O que faz |
 | --- | --- |
 | `npm run dev` | API em modo watch (tsx) |
+| `npm run dev:web` | Front em modo watch (Vite, porta 5173) |
 | `npm run build` / `start` | Compila e roda o build em `dist/` |
+| `npm run build:web` | Compila o front em `web/dist` |
 | `npm run typecheck` | Checagem de tipos sem emitir arquivo |
+| `npm run typecheck:web` | Checagem de tipos do front |
 | `npm run prisma:migrate` | Cria/aplica migrations |
 | `npm run prisma:reset` | Recria o banco e roda o seed |
 | `npm run prisma:studio` | Interface gráfica do banco |
@@ -66,6 +81,20 @@ Rota fora do contrato devolve `404` e falha inesperada devolve `500`, sem expor 
 
 Ambos são gerados pelo seed, então o projeto não depende de serviço externo de imagem.
 
+## Interface
+
+O front é uma SPA em `web/` com três rotas: `/` (home), `/filmes` (catálogo)
+e `/filmes/:id` (detalhe). Em produção a própria API entrega o `web/dist`.
+
+- **RF01** vídeo de apresentação fixado na home, com o poster como fallback
+  enquanto `public/videos/apresentacao.mp4` não existir;
+- **RF02** catálogo em grade de capas, com ficha rápida no hover/foco;
+- **RF03** detalhe com banner de fundo, sinopse, ficha técnica e elenco;
+- **RF04** busca em tempo real (debounce de 300 ms) e filtro por gênero;
+- **RF05** estados de carregando, vazio e erro com botão de tentar de novo.
+
+Direção visual e decisões de projeto: [`web/README.md`](web/README.md).
+
 ## Estrutura
 
 ```
@@ -74,7 +103,7 @@ prisma/
   migrations/      migration inicial do MySQL
   seed.ts          acervo de 29 filmes (idempotente)
   posters.ts       gerador das artes SVG
-public/            capas e banners versionados
+public/            capas e banners versionados (+ videos/)
 src/
   config/          cliente Prisma centralizado
   controllers/     regra HTTP (status, envelope, validação)
@@ -82,16 +111,25 @@ src/
   routes/          rotas montadas em /v1/controle-filmes
   errors/          ApiError (status + mensagem)
   middleware/      404 e tratador global de erros
-  app.ts           montagem do Express
+  app.ts           montagem do Express + estáticos + fallback da SPA
   server.ts        bootstrap
+web/               front (Vite + React + TypeScript) — ver web/README.md
+  src/
+    api/           envelope, tipos do DTO e cliente HTTP
+    ganchos/       useRecurso (carregar/retry) e useBusca (debounce)
+    componentes/   Layout, Vitrine, CartaoPoster, CartaoBanner, Trilha,
+                   VideoApresentacao, BuscaCatalogo, FiltroGenero,
+                   FichaTecnica, Estados
+    paginas/       Home, Catalogo, Detalhe, NaoEncontrada
+    estilos/       tokens, base e botões
 ```
 
 ## Requisitos funcionais
 
 | RF | Escopo | Situação |
 | --- | --- | --- |
-| RF01 | Vídeo de apresentação fixado na home | Depende do frontend |
-| RF02 | Listagem do catálogo | API pronta |
-| RF03 | Detalhes do filme | API pronta |
-| RF04 | Busca e filtragem | API pronta |
-| RF05 | Estados e feedback de erro | API pronta |
+| RF01 | Vídeo de apresentação fixado na home | Pronto — `web/src/componentes/VideoApresentacao.tsx` (usa `public/videos/apresentacao.mp4`) |
+| RF02 | Listagem do catálogo | Pronto — `web/src/paginas/Catalogo.tsx` + `CartaoPoster` |
+| RF03 | Detalhes do filme | Pronto — `web/src/paginas/Detalhe.tsx` + `FichaTecnica` |
+| RF04 | Busca e filtragem | Pronto — `useBusca`, `BuscaCatalogo` e `FiltroGenero` |
+| RF05 | Estados e feedback de erro | Pronto — `useRecurso` + `componentes/Estados.tsx` |
