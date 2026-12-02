@@ -67,6 +67,10 @@ p {
 }
 
 /* utilitários */
+.pagina {
+  padding-block: var(--e-6) var(--e-7);
+}
+
 .container {
   width: min(100% - 2 * var(--e-5), var(--largura));
   margin-inline: auto;
@@ -129,6 +133,29 @@ p {
 .secao__nota {
   color: var(--nevoa);
   font-size: var(--t-sm);
+}
+
+/* grade de capas: usada pelo catálogo, pela home e pelos esqueletos */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--e-5) var(--e-4);
+}
+
+.grade__item {
+  aspect-ratio: 2 / 3;
+}
+
+.grade__item--esqueleto {
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .grade {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: var(--e-4) var(--e-3);
+  }
 }
 
 .pular-conteudo {
