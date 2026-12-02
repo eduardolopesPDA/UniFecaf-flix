@@ -1,0 +1,60 @@
+.cartao-largo {
+  position: relative;
+  display: block;
+  aspect-ratio: 2.5 / 1;
+  overflow: hidden;
+  background: var(--tinta-2);
+  border: 1px solid var(--linha);
+  transition:
+    border-color var(--transicao),
+    transform var(--transicao);
+}
+
+.cartao-largo:hover,
+.cartao-largo:focus-visible {
+  border-color: var(--linha-forte);
+  transform: translateY(-3px);
+}
+
+.cartao-largo__arte {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cartao-largo__ficha {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  background: linear-gradient(to top, rgba(3, 8, 18, 0.96) 55%, rgba(3, 8, 18, 0));
+  font-size: var(--t-xs);
+  color: var(--nevoa);
+  opacity: 0;
+  transition: opacity var(--transicao);
+}
+
+.cartao-largo:hover .cartao-largo__ficha,
+.cartao-largo:focus-visible .cartao-largo__ficha {
+  opacity: 1;
+}
+
+.cartao-largo__linha {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+}
+
+.cartao-largo__acao {
+  color: var(--cobalto);
+  font-weight: 600;
+}
+
+@media (hover: none) {
+  .cartao-largo__ficha {
+    opacity: 1;
+  }
+}

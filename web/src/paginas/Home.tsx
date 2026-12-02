@@ -1,8 +1,11 @@
 import { api } from '../api/cliente';
+import { CartaoBanner } from '../componentes/CartaoBanner';
 import { AvisoErro, AvisoVazio, Esqueleto } from '../componentes/Estados';
+import { Trilha } from '../componentes/Trilha';
 import { VideoApresentacao } from '../componentes/VideoApresentacao';
 import { Vitrine } from '../componentes/Vitrine';
 import { useRecurso } from '../ganchos/useRecurso';
+import { comBanner } from '../util/trilhas';
 
 function VitrineCarregando() {
   return (
@@ -34,7 +37,7 @@ export function Home() {
     );
   }
 
-  if (!destaque) {
+  if (!dados || !destaque) {
     return (
       <div className="container pagina">
         <AvisoVazio
@@ -50,10 +53,23 @@ export function Home() {
     );
   }
 
+  const emCartaz = comBanner(dados);
+
   return (
     <>
       <Vitrine filme={destaque} />
       <VideoApresentacao poster={destaque.bannerUrl} />
+
+      <Trilha
+        titulo="Em cartaz"
+        rotulo="Títulos com banner em tela larga"
+        nota={`${emCartaz.length} títulos`}
+        variante="banners"
+      >
+        {emCartaz.map((filme) => (
+          <CartaoBanner key={filme.id} filme={filme} />
+        ))}
+      </Trilha>
     </>
   );
 }

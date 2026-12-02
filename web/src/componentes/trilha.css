@@ -1,0 +1,64 @@
+.trilha {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(240px, 22%);
+  gap: var(--e-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--e-3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--linha-forte) transparent;
+}
+
+.trilha--banners {
+  grid-auto-columns: minmax(320px, 30%);
+}
+
+.trilha > * {
+  scroll-snap-align: start;
+}
+
+.trilha__controles {
+  display: flex;
+  gap: var(--e-2);
+}
+
+.trilha__botao {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--nevoa);
+  cursor: pointer;
+  transition:
+    border-color var(--transicao),
+    color var(--transicao);
+}
+
+.trilha__botao:hover {
+  border-color: var(--cobalto);
+  color: var(--cobalto);
+}
+
+.trilha__escondido {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .trilha {
+    grid-auto-columns: minmax(190px, 62%);
+  }
+
+  .trilha--banners {
+    grid-auto-columns: minmax(250px, 82%);
+  }
+}
