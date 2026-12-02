@@ -54,6 +54,7 @@
 
 .detalhe__poster {
   width: 100%;
+  height: auto;
   border: 1px solid var(--linha-forte);
 }
 
@@ -74,6 +75,11 @@
 
 .detalhe__volta-erro {
   margin-top: var(--e-4);
+}
+
+.detalhe__subtitulo {
+  margin-top: var(--e-6);
+  font-size: var(--t-xl);
 }
 
 .detalhe__esqueleto {
@@ -97,5 +103,4 @@
 
   .detalhe__poster {
     width: min(200px, 60%);
-  }
-}
+  }}

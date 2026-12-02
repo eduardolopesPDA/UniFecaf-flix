@@ -1,0 +1,48 @@
+.ficha-tecnica {
+  margin-top: var(--e-5);
+  border-top: 1px solid var(--linha);
+}
+
+.ficha-tecnica__linha {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: var(--e-4);
+  padding-block: var(--e-3);
+  border-bottom: 1px solid var(--linha);
+  font-size: var(--t-sm);
+}
+
+.ficha-tecnica__linha dt {
+  color: var(--nevoa-2);
+}
+
+.ficha-tecnica__linha dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+}
+
+.ficha-tecnica__nota {
+  color: var(--nevoa);
+  font-size: var(--t-xs);
+}
+
+.ficha-tecnica__elenco {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-1) var(--e-3);
+  padding: 0;
+  list-style: none;
+}
+
+.ficha-tecnica__elenco li::after {
+  content: '·';
+  margin-left: var(--e-3);
+  color: var(--nevoa-2);
+}
+
+.ficha-tecnica__elenco li:last-child::after {
+  content: '';
+  margin: 0;
+}

@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/cliente';
 import { AvisoErro, Esqueleto } from '../componentes/Estados';
+import { FichaTecnica } from '../componentes/FichaTecnica';
 import { useRecurso } from '../ganchos/useRecurso';
 import { formatarDuracao, juntar } from '../util/formatacao';
 import './detalhe.css';
@@ -71,6 +72,9 @@ export function Detalhe() {
             </p>
 
             <p className="detalhe__sinopse">{filme.sinopse}</p>
+
+            <h2 className="detalhe__subtitulo">Ficha técnica</h2>
+            <FichaTecnica filme={filme} />
           </div>
         </div>
       </div>
