@@ -28,7 +28,11 @@ async function pedir<T>(caminho: string): Promise<T> {
   try {
     corpo = (await resposta.json()) as Envelope<T>;
   } catch {
-    throw new ErroApi(resposta.status || 500, 'A API respondeu em um formato que não consegui ler.');
+    // Sem envelope: API fora do ar ou resposta que não é JSON.
+    if (!resposta.ok) {
+      throw new ErroApi(0, 'Não consegui falar com a API. Confira se o servidor está rodando em localhost:3000.');
+    }
+    throw new ErroApi(resposta.status, 'A API respondeu em um formato que não consegui ler.');
   }
 
   if (!corpo.ok) {

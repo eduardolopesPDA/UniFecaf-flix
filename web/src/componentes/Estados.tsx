@@ -21,10 +21,12 @@ export function EsqueletoGrade({ quantidade = 8 }: { quantidade?: number }) {
 
 /** Erro de leitura da API, com o caminho de volta (RF05). */
 export function AvisoErro({ erro, aoTentarDeNovo }: { erro: ErroApi; aoTentarDeNovo?: () => void }) {
+  const semApi = erro.codigo === 0;
+
   return (
     <div className="aviso aviso--erro" role="alert">
       <p className="aviso__titulo">
-        {erro.codigo === 404 ? 'Não achei esse conteúdo' : 'Não consegui carregar'}
+        {semApi ? 'A API não respondeu' : erro.codigo === 404 ? 'Não achei esse conteúdo' : 'Não consegui carregar'}
       </p>
       <p className="aviso__texto">{erro.message}</p>
       {aoTentarDeNovo && (
