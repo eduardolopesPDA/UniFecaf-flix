@@ -1,0 +1,80 @@
+.vitrine {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  min-height: clamp(440px, 64vh, 640px);
+  padding-block: var(--e-8) var(--e-7);
+  background: linear-gradient(120deg, var(--tinta) 0%, var(--tinta-3) 55%, var(--cobalto-escuro) 100%);
+  border-bottom: 1px solid var(--linha);
+}
+
+/* arte ancorada à direita e ampliada: esconde o título desenhado no SVG */
+.vitrine__arte {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.vitrine__imagem {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  height: 180%;
+  max-width: none;
+  transform: translateY(-50%);
+}
+
+/* vela: escurece a esquerda para o texto ler bem sobre a arte */
+.vitrine__vela {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--tinta) 0%, rgba(5, 14, 29, 0.94) 40%, rgba(5, 14, 29, 0.55) 72%, rgba(5, 14, 29, 0.3) 100%),
+    linear-gradient(0deg, var(--tinta) 2%, rgba(5, 14, 29, 0) 45%);
+}
+
+.vitrine__conteudo {
+  position: relative;
+}
+
+.vitrine__titulo {
+  max-width: 16ch;
+  font-size: clamp(var(--t-3xl), 6vw, 4.5rem);
+}
+
+.vitrine__meta {
+  margin-top: var(--e-4);
+}
+
+.vitrine__sinopse {
+  max-width: 56ch;
+  margin-top: var(--e-4);
+  color: var(--nevoa);
+  font-size: var(--t-md);
+}
+
+.vitrine__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+  margin-top: var(--e-5);
+}
+
+.vitrine__esqueleto {
+  display: flex;
+  width: min(100%, 640px);
+  flex-direction: column;
+  gap: var(--e-4);
+}
+
+@media (max-width: 700px) {
+  .vitrine {
+    min-height: 78vh;
+  }
+
+  .vitrine__imagem {
+    height: 140%;
+    opacity: 0.6;
+  }
+}
