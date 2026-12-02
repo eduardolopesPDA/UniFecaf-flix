@@ -1,0 +1,42 @@
+.esqueleto {
+  display: block;
+  background: linear-gradient(90deg, var(--tinta-2) 0%, var(--tinta-3) 50%, var(--tinta-2) 100%);
+  background-size: 200% 100%;
+  animation: correndo 1.4s linear infinite;
+}
+
+@keyframes correndo {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.aviso {
+  border: 1px solid var(--linha);
+  border-left-width: 3px;
+  padding: var(--e-5);
+  background: var(--tinta-2);
+}
+
+.aviso--erro {
+  border-left-color: var(--erro);
+}
+
+.aviso--vazio {
+  border-left-color: var(--cobalto);
+}
+
+.aviso__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: var(--t-xl);
+}
+
+.aviso__texto {
+  max-width: 60ch;
+  margin-block: var(--e-2) var(--e-4);
+  color: var(--nevoa);
+  font-size: var(--t-sm);
+}
