@@ -135,6 +135,23 @@ p {
   font-size: var(--t-sm);
 }
 
+/* chamada final da home */
+.chamada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-5);
+  padding-block: var(--e-5);
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+}
+
+.chamada__texto {
+  margin-top: var(--e-2);
+  font-size: var(--t-sm);
+}
+
 /* grade de capas: usada pelo catálogo, pela home e pelos esqueletos */
 .grade {
   display: grid;

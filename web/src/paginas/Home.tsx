@@ -1,11 +1,13 @@
+import { Link } from 'react-router-dom';
 import { api } from '../api/cliente';
 import { CartaoBanner } from '../componentes/CartaoBanner';
+import { CartaoPoster } from '../componentes/CartaoPoster';
 import { AvisoErro, AvisoVazio, Esqueleto } from '../componentes/Estados';
 import { Trilha } from '../componentes/Trilha';
 import { VideoApresentacao } from '../componentes/VideoApresentacao';
 import { Vitrine } from '../componentes/Vitrine';
 import { useRecurso } from '../ganchos/useRecurso';
-import { comBanner } from '../util/trilhas';
+import { comBanner, trilhasDeGenero } from '../util/trilhas';
 
 function VitrineCarregando() {
   return (
@@ -54,6 +56,7 @@ export function Home() {
   }
 
   const emCartaz = comBanner(dados);
+  const porGenero = trilhasDeGenero(dados);
 
   return (
     <>
@@ -70,6 +73,31 @@ export function Home() {
           <CartaoBanner key={filme.id} filme={filme} />
         ))}
       </Trilha>
+
+      {porGenero.map((trilha) => (
+        <Trilha
+          key={trilha.genero}
+          titulo={trilha.genero}
+          rotulo={`Filmes do gênero ${trilha.genero}`}
+          nota={`${trilha.filmes.length} títulos`}
+        >
+          {trilha.filmes.map((filme) => (
+            <CartaoPoster key={filme.id} filme={filme} />
+          ))}
+        </Trilha>
+      ))}
+
+      <section className="secao container chamada">
+        <div>
+          <h2 className="secao__titulo">O acervo completo</h2>
+          <p className="texto-corrido chamada__texto">
+            Todos os títulos do UniFECAF Flix estão no catálogo, com sinopse, ficha técnica e elenco de cada filme.
+          </p>
+        </div>
+        <Link className="botao botao--solido" to="/filmes">
+          Abrir catálogo
+        </Link>
+      </section>
     </>
   );
 }
