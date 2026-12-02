@@ -11,7 +11,9 @@ function Marca() {
   return (
     <Link to="/" className="marca" aria-label="UniFECAF Flix, ir para o início">
       <span className="marca__uni">UniFECAF</span>
-      <span className="marca__flix">Flix</span>
+      {/* NBSP: espaço visível que não é recortado — o nome acessível precisa
+          conter o texto visível ("UniFECAF Flix") */}
+      <span className="marca__flix">{'\u00A0'}Flix</span>
     </Link>
   );
 }

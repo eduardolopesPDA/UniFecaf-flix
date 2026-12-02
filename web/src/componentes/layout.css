@@ -29,7 +29,8 @@
 .marca {
   display: inline-flex;
   align-items: baseline;
-  gap: var(--e-2);
+  /* a separação entre as palavras vem do NBSP dentro da segunda palavra */
+  gap: 0;
 }
 
 .marca__uni {

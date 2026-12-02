@@ -12,6 +12,7 @@
 
 .busca:focus-within {
   border-color: var(--cobalto);
+  box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.28);
 }
 
 .busca__icone {
