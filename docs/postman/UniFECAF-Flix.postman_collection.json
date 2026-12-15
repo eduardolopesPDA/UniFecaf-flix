@@ -1,0 +1,319 @@
+{
+  "info": {
+    "_postman_id": "9f2c7a41-3e58-4b1d-9a6c-unifecaflix01",
+    "name": "UniFECAF Flix API",
+    "description": "Coleção de demonstração da API do catálogo. Base: http://localhost:3000/v1/controle-filmes\n\nCada requisição traz testes automáticos na aba Testes, que ficam verdes no Postman e servem de prova durante a gravação.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "RF02 - Listagem do catálogo",
+      "item": [
+        {
+          "name": "GET /filme",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde em menos de 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Envelope ok:true', () => pm.expect(pm.response.json().ok).to.be.true);",
+                  "pm.test('29 filmes no acervo', () => pm.expect(pm.response.json().dados).to.have.lengthOf(29));",
+                  "pm.test('Todo filme traz titulo, ano e capa', () => {",
+                  "  pm.response.json().dados.forEach((f) => {",
+                  "    pm.expect(f.titulo).to.be.a('string');",
+                  "    pm.expect(f.ano).to.be.a('number');",
+                  "    pm.expect(f.posterUrl).to.include('/posters/');",
+                  "  });",
+                  "});",
+                  "pm.test('Destaque vem primeiro', () => pm.expect(pm.response.json().dados[0].destaque).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/filme",
+              "host": ["{{baseUrl}}"],
+              "path": ["filme"]
+            },
+            "description": "RF02 - devolve o catálogo completo com elenco, ordenado por destaque e depois por título."
+          }
+        }
+      ]
+    },
+    {
+      "name": "RF03 - Detalhes do filme",
+      "item": [
+        {
+          "name": "GET /filme/1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Envelope ok:true', () => pm.expect(pm.response.json().ok).to.be.true);",
+                  "pm.test('Filme: Ainda Estou Aqui (2024)', () => {",
+                  "  const d = pm.response.json().dados;",
+                  "  pm.expect(d.titulo).to.eql('Ainda Estou Aqui');",
+                  "  pm.expect(d.ano).to.eql(2024);",
+                  "});",
+                  "pm.test('Traz sinopse, duracao, classificacao e diretor', () => {",
+                  "  const d = pm.response.json().dados;",
+                  "  pm.expect(d.sinopse.length).to.be.above(50);",
+                  "  pm.expect(d.duracaoMin).to.be.a('number');",
+                  "  pm.expect(d.classificacao).to.be.a('string');",
+                  "  pm.expect(d.diretor).to.eql('Walter Salles');",
+                  "});",
+                  "pm.test('Elenco com 5 artistas', () => pm.expect(pm.response.json().dados.elenco).to.have.lengthOf(5));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/filme/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["filme", "1"]
+            },
+            "description": "RF03 - detalhe completo, incluindo elenco, para o modal da interface."
+          }
+        }
+      ]
+    },
+    {
+      "name": "RF04 - Busca e filtragem",
+      "item": [
+        {
+          "name": "GET /filtro/filme?nome=drama",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('8 dramas encontrados', () => pm.expect(pm.response.json().dados).to.have.lengthOf(8));",
+                  "pm.test('Todos os resultados sao Drama', () => {",
+                  "  pm.response.json().dados.forEach((f) => pm.expect(f.genero).to.include('Drama'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/filtro/filme?nome=drama",
+              "host": ["{{baseUrl}}"],
+              "path": ["filtro", "filme"],
+              "query": [{ "key": "nome", "value": "drama" }]
+            },
+            "description": "RF04 - filtro por gênero (a busca aceita maiúsculas e acentos)."
+          }
+        },
+        {
+          "name": "GET /filtro/filme?nome=tropa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Acha Tropa de Elite', () => pm.expect(pm.response.json().dados[0].titulo).to.eql('Tropa de Elite'));",
+                  "pm.test('Busca por titulo retorna 1 resultado', () => pm.expect(pm.response.json().dados).to.have.lengthOf(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/filtro/filme?nome=tropa",
+              "host": ["{{baseUrl}}"],
+              "path": ["filtro", "filme"],
+              "query": [{ "key": "nome", "value": "tropa" }]
+            },
+            "description": "RF04 - filtro por título."
+          }
+        },
+        {
+          "name": "GET /filtro/filme?nome=zzzz (sem resultado)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 com lista vazia', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().dados).to.be.an('array').that.is.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/filtro/filme?nome=zzzz",
+              "host": ["{{baseUrl}}"],
+              "path": ["filtro", "filme"],
+              "query": [{ "key": "nome", "value": "zzzz" }]
+            },
+            "description": "RF05 - caso de nenhum filme encontrado: 200 com array vazio, para o front exibir o estado vazio."
+          }
+        }
+      ]
+    },
+    {
+      "name": "RF05 - Validação de erros",
+      "item": [
+        {
+          "name": "GET /filme/99999 (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Envelope de erro padrao', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j.ok).to.be.false;",
+                  "  pm.expect(j.erro.codigo).to.eql(404);",
+                  "  pm.expect(j.erro.mensagem).to.include('não encontrado');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/filme/99999",
+              "host": ["{{baseUrl}}"],
+              "path": ["filme", "99999"]
+            },
+            "description": "Id inexistente devolve 404 no mesmo formato de erro."
+          }
+        },
+        {
+          "name": "GET /filme/abc (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Mensagem de validacao', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j.erro.codigo).to.eql(400);",
+                  "  pm.expect(j.erro.mensagem).to.include('inválido');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/filme/abc",
+              "host": ["{{baseUrl}}"],
+              "path": ["filme", "abc"]
+            },
+            "description": "Id não numérico devolve 400."
+          }
+        },
+        {
+          "name": "GET /filtro/filme sem parametro (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Pede o parametro nome', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j.erro.codigo).to.eql(400);",
+                  "  pm.expect(j.erro.mensagem).to.include('nome');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/filtro/filme",
+              "host": ["{{baseUrl}}"],
+              "path": ["filtro", "filme"]
+            },
+            "description": "Busca sem termo devolve 400, em vez de devolver o catálogo inteiro por acidente."
+          }
+        },
+        {
+          "name": "GET /rota-inexistente (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Mensagem de rota nao encontrada', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j.erro.mensagem).to.include('Rota não encontrada');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rota-inexistente",
+              "host": ["{{baseUrl}}"],
+              "path": ["rota", "inexistente"]
+            },
+            "description": "Caminho fora do contrato cai no middleware de 404 global."
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/v1/controle-filmes",
+      "type": "string"
+    }
+  ]
+}
