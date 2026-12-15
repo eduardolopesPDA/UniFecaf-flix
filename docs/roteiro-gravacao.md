@@ -15,6 +15,7 @@ Material para gravar os três blocos pedidos pela faculdade. Sugestão de duraç
 
 - [ ] API no ar: `npm run dev` → `http://localhost:3000`
 - [ ] Banco com dados: `npm run seed` (29 filmes) — checar com `npm run prisma:studio` se quiser
+- [ ] Frontend no ar: `npm run dev:web` → `http://localhost:5173` (ou abra `http://localhost:3000`, que serve o build)
 - [ ] Postman aberto com a coleção **`docs/postman/UniFECAF-Flix.postman_collection.json`** importada (arrastrar o arquivo para a área de trabalho do Postman)
 - [ ] Aba **Testes** visível em alguma requisição — os asserts verdes são a prova de que funciona
 - [ ] Janela do editor com `src/app.ts`, `src/controllers/filme.controller.ts` e `prisma/schema.prisma` abertos
@@ -124,7 +125,11 @@ Escolha 3 dos 5 abaixo (os dois primeiros são os mais fortes).
 
 ## Fechamento (20 s)
 
-> "O catálogo está completo e documentado no README, com os requisitos funcionais RF02 a RF05 cobertos pela API. A interface, que é onde entram o vídeo de apresentação fixado, os carrosséis e o modal de detalhes, é o próximo passo. Obrigado."
+> "O catálogo está completo e documentado no README, com os requisitos funcionais RF01 a RF05 cobertos pela API e pela interface: o vídeo de apresentação fixado na home, a grade e as trilhas do catálogo, o modal de detalhes e a busca em tempo real. Obrigado."
+
+### Bônus, se sobrar tempo (30 s)
+
+Abra `http://localhost:3000` e mostre em 30 segundos: o banner do destaque, uma trilha rolando, o clique abrindo o detalhe com elenco, e a busca filtrando o catálogo — tudo consumindo as mesmas três rotas que você acabou de demonstrar no Postman.
 
 ---
 
