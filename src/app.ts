@@ -11,11 +11,22 @@ app.use(express.json());
 // Contrato da API (RF02, RF03, RF04 e RF05)
 app.use('/v1/controle-filmes', apiRouter);
 
-// Artes geradas pelo seed: banners e posters ficam na raiz
-app.use(express.static(path.join(__dirname, '..', 'public')));
+// Raiz do projeto: localmente fica ao lado de src/; na Vercel os arquivos
+// extraídos do bundle (includeFiles) vivem no diretório da function, então
+// escolhemos a raiz que realmente contém as artes.
+const raizes = process.env.VERCEL
+  ? [process.cwd(), path.join(__dirname, '..')]
+  : [path.join(__dirname, '..'), process.cwd()];
 
-// Build do frontend (web/dist), quando existe
-const raizWeb = path.join(__dirname, '..', 'web', 'dist');
+const raizProjeto =
+  raizes.find((raiz) => fs.existsSync(path.join(raiz, 'public'))) ?? raizes[0];
+
+// Artes geradas pelo seed: banners e posters ficam na raiz
+app.use(express.static(path.join(raizProjeto, 'public')));
+
+// Build do frontend (web/dist), quando existe. Na Vercel o build é servido
+// estaticamente pela plataforma, então este bloco só roda em desenvolvimento.
+const raizWeb = path.join(raizProjeto, 'web', 'dist');
 const indexWeb = path.join(raizWeb, 'index.html');
 
 if (fs.existsSync(indexWeb)) {
