@@ -4,6 +4,7 @@ API e interface do catálogo da plataforma de streaming **UniFECAF Flix**.
 
 - **API:** Node.js + Express + TypeScript + Prisma + MySQL
 - **Front:** Vite + React + TypeScript, em [`web/`](web/README.md)
+- **Site publicado:** https://unifecaf-flix.vercel.app
 
 ## Requisitos
 
@@ -94,6 +95,22 @@ e `/filmes/:id` (detalhe). Em produção a própria API entrega o `web/dist`.
 - **RF05** estados de carregando, vazio e erro com botão de tentar de novo.
 
 Direção visual e decisões de projeto: [`web/README.md`](web/README.md).
+
+## Publicação
+
+O projeto está publicado na Vercel (https://unifecaf-flix.vercel.app), que
+executa o Express inteiro numa única serverless function ([`api/index.ts`](api/index.ts))
+e serve o build do frontend estaticamente — o [`vercel.json`](vercel.json)
+define o build (`prisma generate` + `vite build`) e as rewrites de `/v1`,
+`/posters`, `/banners` e da SPA.
+
+- **Banco em produção:** TiDB Cloud Starter (compatível com MySQL), populado
+  com o mesmo `npm run seed` do ambiente local.
+- **Variável `DATABASE_URL`:** configurada como secret na Vercel, fora do
+  repositório (o `.env` local continua apontando para o MySQL de
+  `localhost`).
+- **Deploy automático:** a Vercel está conectada ao GitHub; cada push em
+  `main` publica uma nova versão.
 
 ## Estrutura
 
