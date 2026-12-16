@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install && npm --prefix web install",
+  "buildCommand": "npx prisma generate && npm run build:web",
+  "outputDirectory": "web/dist",
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": ["public/**", "node_modules/.prisma/client/**"]
+    }
+  },
+  "rewrites": [
+    { "source": "/v1/:path*", "destination": "/api/index" },
+    { "source": "/posters/:path*", "destination": "/api/index" },
+    { "source": "/banners/:path*", "destination": "/api/index" },
+    { "source": "/:path*", "destination": "/index.html" }
+  ]
+}
